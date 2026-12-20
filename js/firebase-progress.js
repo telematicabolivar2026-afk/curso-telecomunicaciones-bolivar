@@ -32,30 +32,30 @@ async function inicializarFirebase() {
 }
 
 // ============================================
-// Obtener / guardar carnet del estudiante
+// Obtener / guardar documento del estudiante (solo número)
 // ============================================
-function obtenerCarnet() {
-    return localStorage.getItem('carnetEstudiante') || null;
+function obtenerDocumento() {
+    return localStorage.getItem('numeroDocumento') || null;
 }
 
-function guardarCarnet(carnet) {
-    localStorage.setItem('carnetEstudiante', carnet.trim());
+function guardarDocumento(numero) {
+    localStorage.setItem('numeroDocumento', numero.trim());
 }
 
 // ============================================
 // Guardar progreso de un módulo aprobado
 // ============================================
 async function guardarProgresoModulo(numeroModulo) {
-    const carnet = obtenerCarnet();
-    if (!carnet) {
-        console.warn('No hay carnet registrado. No se guardará el progreso.');
+    const documento = obtenerDocumento();
+    if (!documento) {
+        console.warn('No hay documento registrado. No se guardará el progreso.');
         return false;
     }
     try {
         const database = await inicializarFirebase();
         if (!database) return false;
 
-        const ref = firestoreModulo.doc(database, 'estudiantes', carnet);
+        const ref = firestoreModulo.doc(database, 'estudiantes', documento);
         const datos = {};
         datos['modulo' + numeroModulo] = true;
         datos['fechaModulo' + numeroModulo] = new Date().toISOString();
@@ -74,13 +74,13 @@ async function guardarProgresoModulo(numeroModulo) {
 // Leer progreso del estudiante
 // ============================================
 async function leerProgreso() {
-    const carnet = obtenerCarnet();
-    if (!carnet) return null;
+    const documento = obtenerDocumento();
+    if (!documento) return null;
     try {
         const database = await inicializarFirebase();
         if (!database) return null;
 
-        const ref = firestoreModulo.doc(database, 'estudiantes', carnet);
+        const ref = firestoreModulo.doc(database, 'estudiantes', documento);
         const snapshot = await firestoreModulo.getDoc(ref);
         return snapshot.exists() ? snapshot.data() : {};
     } catch (error) {

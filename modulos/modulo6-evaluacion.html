@@ -15,6 +15,14 @@
         .contenedor { max-width: 900px; margin: 40px auto; padding: 0 20px; }
         .boton-volver { display: inline-block; background: var(--rojo-cr); color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; font-weight: bold; }
         .boton-volver:hover { background: var(--rojo-oscuro); }
+
+        .barra-quiz { display: flex; justify-content: space-between; align-items: center; background: var(--blanco); padding: 15px 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; border-left: 6px solid var(--rojo-cr); flex-wrap: wrap; gap: 10px; }
+        .timer { font-size: 1.4rem; font-weight: bold; color: var(--rojo-cr); }
+        .timer.advertencia { color: #d84315; animation: parpadeo 1s infinite; }
+        .timer.agotado { color: #888; }
+        @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .contador-resp { font-size: 0.95rem; color: #666; font-style: italic; }
+
         .contenido-quiz { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--rojo-cr); }
         .contenido-quiz h2 { color: var(--rojo-cr); margin-bottom: 10px; font-size: 1.8rem; text-align: center; }
         .instrucciones { text-align: center; color: #666; margin-bottom: 10px; font-style: italic; }
@@ -44,7 +52,6 @@
         .resultado.aprobado { background: #e8f5e9; border-color: var(--verde); }
         .resultado.aprobado h3, .resultado.aprobado .nota { color: var(--verde); }
 
-        /* FORMULARIO DE CERTIFICACIÓN EMBEBIDO */
         .panel-certificacion { display: none; margin-top: 30px; padding: 30px; border-radius: 12px; background: #f0f8f0; border: 2px dashed var(--verde); text-align: left; animation: aparecer 0.8s ease; }
         .panel-certificacion.visible { display: block; }
         .panel-certificacion h3 { color: var(--verde); font-size: 1.5rem; margin-bottom: 10px; text-align: center; }
@@ -59,6 +66,18 @@
         .estado-envio { text-align: center; margin-top: 15px; font-weight: bold; }
         .estado-envio.ok { color: var(--verde); }
         .estado-envio.error { color: var(--rojo-cr); }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-overlay.visible { display: flex; }
+        .modal-box { background: white; max-width: 480px; width: 100%; padding: 30px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); text-align: center; border-top: 5px solid var(--rojo-cr); animation: aparecer 0.3s ease; }
+        .modal-box h3 { color: var(--rojo-cr); margin-bottom: 15px; font-size: 1.4rem; }
+        .modal-box p { color: #555; margin-bottom: 20px; }
+        .modal-box .botones-modal { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .boton-modal { padding: 12px 25px; font-size: 1rem; font-weight: bold; border: none; border-radius: 6px; cursor: pointer; font-family: 'Times New Roman', Times, serif; transition: all 0.3s; }
+        .boton-modal.cancelar { background: #ccc; color: #333; }
+        .boton-modal.cancelar:hover { background: #aaa; }
+        .boton-modal.confirmar { background: var(--rojo-cr); color: white; }
+        .boton-modal.confirmar:hover { background: var(--rojo-oscuro); }
 
         @keyframes aparecer { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
@@ -82,6 +101,11 @@
     <main class="contenedor">
         <a href="modulo6.html" class="boton-volver">← Volver a la Antesala</a>
 
+        <div class="barra-quiz" id="barraQuiz">
+            <div class="timer" id="timer">⏱️ 30:00</div>
+            <div class="contador-resp" id="contadorResp">0 de 15 preguntas respondidas</div>
+        </div>
+
         <div class="contenido-quiz">
             <h2>Evaluación Final del Curso</h2>
             <p class="instrucciones">Esta evaluación abarca los 5 módulos del curso. Son 15 preguntas. Para aprobar necesitas un mínimo de 12 respuestas correctas (80%).</p>
@@ -90,7 +114,7 @@
             <form id="quizForm"></form>
 
             <div class="botones">
-                <button type="button" class="boton boton-calificar" onclick="calificar()">Calificar Evaluación Final</button>
+                <button type="button" class="boton boton-calificar" id="btnCalificar" onclick="abrirModalConfirmar()">Calificar Evaluación Final</button>
                 <button type="button" class="boton boton-reiniciar" id="btnReiniciar" onclick="reiniciar()">Intentar de nuevo</button>
             </div>
 
@@ -100,7 +124,6 @@
                 <p class="mensaje" id="mensajeFinal"></p>
             </div>
 
-            <!-- FORMULARIO DE CERTIFICACIÓN EMBEBIDO -->
             <div class="panel-certificacion" id="panelCertificacion">
                 <h3>🎓 Genera tu Certificado</h3>
                 <p>Completa tus datos para generar y recibir tu certificado en PDF por correo electrónico.</p>
@@ -109,7 +132,6 @@
                     <label>Nombres y Apellidos completos</label>
                     <input type="text" id="certNombre" placeholder="Ej: Juan Pérez Gómez" required>
                 </div>
-
                 <div class="campo-grupo">
                     <label>Tipo de Documento</label>
                     <select id="certTipoDoc">
@@ -120,17 +142,30 @@
                         <option value="PAS">Pasaporte</option>
                     </select>
                 </div>
-
                 <div class="campo-grupo">
                     <label>Número de Identificación</label>
                     <input type="text" id="certNumDoc" placeholder="Ej: 1083456789" required>
                 </div>
-
                 <div class="campo-grupo">
                     <label>Número de Carnet de Cruz Roja Colombiana (si aplica)</label>
                     <input type="text" id="certCarnet" placeholder="Ej: 05-108">
                 </div>
-
+                <div class="campo-grupo">
+                    <label>Agrupación o Cargo</label>
+                    <input type="text" id="certCargo" placeholder="Ej: Voluntario - Radio Operador" required>
+                </div>
+                <div class="campo-grupo">
+                    <label>Unidad Municipal</label>
+                    <input type="text" id="certMunicipio" placeholder="Ej: Cartagena" required>
+                </div>
+                <div class="campo-grupo">
+                    <label>Seccional</label>
+                    <input type="text" id="certSeccional" placeholder="Ej: Bolívar" required>
+                </div>
+                <div class="campo-grupo">
+                    <label>Número de Contacto (obligatorio)</label>
+                    <input type="tel" id="certContacto" placeholder="Ej: 3001234567" required>
+                </div>
                 <div class="campo-grupo">
                     <label>Correo Electrónico</label>
                     <input type="email" id="certCorreo" placeholder="Ej: correo@ejemplo.com" required>
@@ -139,7 +174,6 @@
                 <button class="boton-enviar-cert" id="btnEnviarCert" onclick="enviarCertificacion()">Enviar y Generar Certificado</button>
                 <p class="estado-envio" id="estadoEnvio"></p>
             </div>
-
         </div>
     </main>
 
@@ -147,16 +181,20 @@
         <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
     </footer>
 
+    <div class="modal-overlay" id="modalConfirmar">
+        <div class="modal-box">
+            <h3 id="modalTitulo">¿Finalizar evaluación?</h3>
+            <p id="modalMensaje">¿Estás seguro de que deseas enviar y calificar tu evaluación? Asegúrate de haber respondido todas las preguntas.</p>
+            <div class="botones-modal">
+                <button class="boton-modal cancelar" onclick="cerrarModalConfirmar()">Revisar de nuevo</button>
+                <button class="boton-modal confirmar" onclick="confirmarCalificacion()">Sí, calificar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        // ============================================
-        // CONFIGURACIÓN DEL APPS SCRIPT WEB APP
-        // ============================================
-        // ⚠️ REEMPLAZA ESTA URL POR LA DE TU IMPLEMENTACIÓN /exec DE APPS SCRIPT
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrID-KJevbUhAQmvRS7TArQFN6_2i_g_OCFzHoEa9R20jOiwJoxKAAQE_wWGSm21X8mQ/exec';
 
-        // ============================================
-        // BANCO DE PREGUNTAS - 3 CUESTIONARIOS MÓDULO 6 (FINAL)
-        // ============================================
         const cuestionarios = {
             A: [
                 { p: "¿Qué es la comunicación?", o: { a: "El acto de hablar por radio únicamente.", b: "El acto mediante el cual establecemos relaciones con los demás e influimos sobre ellos.", c: "El proceso de transmitir información técnica.", d: "La capacidad de escribir mensajes." }, c: "b" },
@@ -215,6 +253,35 @@
         const claveElegida = claves[Math.floor(Math.random() * claves.length)];
         const preguntasActuales = cuestionarios[claveElegida];
 
+        let tiempoRestante = 30 * 60;
+        let timerInterval = null;
+        let evaluacionFinalizada = false;
+
+        function iniciarTimer() {
+            actualizarTimer();
+            timerInterval = setInterval(() => {
+                tiempoRestante--;
+                actualizarTimer();
+                if (tiempoRestante <= 0) {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer').textContent = '⏱️ Tiempo agotado';
+                    document.getElementById('timer').classList.add('agotado');
+                    if (!evaluacionFinalizada) {
+                        alert('⏰ El tiempo ha terminado. Tu evaluación se calificará automáticamente.');
+                        calificar(true);
+                    }
+                }
+            }, 1000);
+        }
+
+        function actualizarTimer() {
+            const min = Math.floor(tiempoRestante / 60);
+            const seg = tiempoRestante % 60;
+            const timerEl = document.getElementById('timer');
+            timerEl.textContent = '⏱️ ' + String(min).padStart(2, '0') + ':' + String(seg).padStart(2, '0');
+            if (tiempoRestante <= 300 && tiempoRestante > 0) timerEl.classList.add('advertencia');
+        }
+        
         function renderizarPreguntas() {
             const form = document.getElementById('quizForm');
             form.innerHTML = '';
@@ -230,11 +297,54 @@
                 div.innerHTML = html;
                 form.appendChild(div);
             });
+            actualizarContador();
+        }
+
+        function actualizarContador() {
+            const total = preguntasActuales.length;
+            let respondidas = 0;
+            document.querySelectorAll('.pregunta').forEach(p => {
+                if (p.querySelector('input:checked')) respondidas++;
+            });
+            document.getElementById('contadorResp').textContent = respondidas + ' de ' + total + ' preguntas respondidas';
         }
 
         renderizarPreguntas();
+        iniciarTimer();
 
-        function calificar() {
+        document.getElementById('quizForm').addEventListener('change', actualizarContador);
+
+        function abrirModalConfirmar() {
+            let respondidas = 0;
+            document.querySelectorAll('.pregunta').forEach(p => {
+                if (p.querySelector('input:checked')) respondidas++;
+            });
+            const total = preguntasActuales.length;
+            const modal = document.getElementById('modalConfirmar');
+            if (respondidas < total) {
+                document.getElementById('modalMensaje').textContent =
+                    'Has respondido ' + respondidas + ' de ' + total + ' preguntas. ¿Seguro que deseas calificar ahora? Las preguntas sin responder contarán como incorrectas.';
+            } else {
+                document.getElementById('modalMensaje').textContent =
+                    'Has respondido las ' + total + ' preguntas. ¿Deseas enviar y calificar tu evaluación?';
+            }
+            modal.classList.add('visible');
+        }
+
+        function cerrarModalConfirmar() {
+            document.getElementById('modalConfirmar').classList.remove('visible');
+        }
+
+        function confirmarCalificacion() {
+            cerrarModalConfirmar();
+            calificar(false);
+        }
+
+        function calificar(porTiempo) {
+            if (evaluacionFinalizada) return;
+            evaluacionFinalizada = true;
+            if (timerInterval) clearInterval(timerInterval);
+
             let correctas = 0, respondidas = 0;
             const preguntasDOM = document.querySelectorAll('.pregunta');
 
@@ -272,29 +382,26 @@
                 retro.style.display = 'block';
             });
 
-            if (respondidas === 0) {
-                alert('Por favor responde al menos una pregunta antes de calificar.');
-                return;
-            }
-
+            const total = preguntasActuales.length;
             const resultado = document.getElementById('resultado');
             const nota = document.getElementById('notaFinal');
             const mensaje = document.getElementById('mensajeFinal');
             const titulo = document.getElementById('tituloResultado');
             const panelCert = document.getElementById('panelCertificacion');
+            const barraQuiz = document.getElementById('barraQuiz');
 
-            nota.textContent = correctas + '/15';
+            nota.textContent = correctas + '/' + total;
             resultado.style.display = 'block';
 
-            document.querySelector('.boton-calificar').style.display = 'none';
+            document.getElementById('btnCalificar').style.display = 'none';
             document.getElementById('btnReiniciar').style.display = 'inline-block';
 
+            const porcentaje = Math.round((correctas / total) * 100);
             if (correctas >= 12) {
                 resultado.classList.add('aprobado');
                 titulo.textContent = '🎉 ¡Aprobado!';
-                mensaje.textContent = '¡Felicidades! Has aprobado la Evaluación Final con un ' + Math.round((correctas/15)*100) + '%. Ya puedes generar tu certificado.';
+                mensaje.textContent = '¡Felicidades! Has aprobado la Evaluación Final con un ' + porcentaje + '%. Ya puedes generar tu certificado.';
                 panelCert.classList.add('visible');
-                // Prellenar el número de documento si ya se registró en la portada
                 const docGuardado = obtenerDocumento();
                 if (docGuardado) {
                     document.getElementById('certNumDoc').value = docGuardado;
@@ -302,8 +409,8 @@
                 guardarProgresoModulo(6);
             } else {
                 resultado.classList.remove('aprobado');
-                titulo.textContent = '📚 Sigue intentando';
-                mensaje.textContent = 'No has aprobado. Obtuviste un ' + Math.round((correctas/15)*100) + '%. Te recomendamos repasar la teoría.';
+                titulo.textContent = porTiempo ? '⏰ Tiempo agotado' : '📚 Sigue intentando';
+                mensaje.textContent = 'No has aprobado. Obtuviste un ' + porcentaje + '%. Te recomendamos repasar la teoría.';
                 panelCert.classList.remove('visible');
             }
 
@@ -311,30 +418,9 @@
         }
 
         function reiniciar() {
-            document.getElementById('quizForm').reset();
-
-            document.querySelectorAll('.pregunta').forEach(p => {
-                p.classList.remove('correcta', 'incorrecta');
-                p.querySelectorAll('label').forEach(l => {
-                    l.classList.remove('seleccionada');
-                    l.style.borderColor = '';
-                    l.style.background = '';
-                });
-                const retro = p.querySelector('.retro');
-                retro.style.display = 'none';
-                retro.classList.remove('ok', 'no');
-            });
-
-            document.getElementById('resultado').style.display = 'none';
-            document.getElementById('resultado').classList.remove('aprobado');
-            document.getElementById('panelCertificacion').classList.remove('visible');
-            document.querySelector('.boton-calificar').style.display = 'inline-block';
-            document.getElementById('btnReiniciar').style.display = 'none';
-            document.getElementById('estadoEnvio').textContent = '';
-            document.getElementById('estadoEnvio').className = 'estado-envio';
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            location.reload();
         }
+
         // ============================================
         // ENVIAR CERTIFICACIÓN A APPS SCRIPT
         // ============================================
@@ -343,11 +429,15 @@
             const tipoDoc = document.getElementById('certTipoDoc').value;
             const numDoc = document.getElementById('certNumDoc').value.trim();
             const carnet = document.getElementById('certCarnet').value.trim();
+            const cargo = document.getElementById('certCargo').value.trim();
+            const municipio = document.getElementById('certMunicipio').value.trim();
+            const seccional = document.getElementById('certSeccional').value.trim();
+            const contacto = document.getElementById('certContacto').value.trim();
             const correo = document.getElementById('certCorreo').value.trim();
             const estado = document.getElementById('estadoEnvio');
             const btn = document.getElementById('btnEnviarCert');
 
-            if (!nombre || !tipoDoc || !numDoc || !correo) {
+            if (!nombre || !tipoDoc || !numDoc || !cargo || !municipio || !seccional || !contacto || !correo) {
                 estado.textContent = '⚠️ Por favor completa todos los campos obligatorios.';
                 estado.className = 'estado-envio error';
                 return;
@@ -364,6 +454,10 @@
                     tipoDocumento: tipoDoc,
                     numeroDocumento: numDoc,
                     carnet: carnet,
+                    cargo: cargo,
+                    municipio: municipio,
+                    seccional: seccional,
+                    contacto: contacto,
                     correo: correo
                 };
 

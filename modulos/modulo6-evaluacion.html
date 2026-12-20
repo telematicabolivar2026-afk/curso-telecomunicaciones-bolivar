@@ -463,12 +463,10 @@
                     correo: correo
                 };
 
-                const formData = new URLSearchParams();
-                formData.append('payload', JSON.stringify(payload));
-
                 const response = await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
-                    body: formData
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify(payload)
                 });
 
                 const result = await response.json();

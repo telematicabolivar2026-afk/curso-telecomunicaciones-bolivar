@@ -43,8 +43,23 @@
         .resultado .mensaje { font-size: 1.1rem; color: #555; }
         .resultado.aprobado { background: #e8f5e9; border-color: var(--verde); }
         .resultado.aprobado h3, .resultado.aprobado .nota { color: var(--verde); }
-        .boton-certificado { display: none; background: var(--verde); color: white; padding: 18px 50px; font-size: 1.2rem; font-weight: bold; text-decoration: none; border-radius: 8px; margin-top: 25px; transition: all 0.3s; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3); animation: aparecer 0.8s ease; }
-        .boton-certificado:hover { background: var(--verde-oscuro); transform: scale(1.08); box-shadow: 0 6px 15px rgba(46, 125, 50, 0.5); }
+
+        /* FORMULARIO DE CERTIFICACIÓN EMBEBIDO */
+        .panel-certificacion { display: none; margin-top: 30px; padding: 30px; border-radius: 12px; background: #f0f8f0; border: 2px dashed var(--verde); text-align: left; animation: aparecer 0.8s ease; }
+        .panel-certificacion.visible { display: block; }
+        .panel-certificacion h3 { color: var(--verde); font-size: 1.5rem; margin-bottom: 10px; text-align: center; }
+        .panel-certificacion p { text-align: center; color: #555; margin-bottom: 20px; }
+        .campo-grupo { margin-bottom: 15px; }
+        .campo-grupo label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.95rem; }
+        .campo-grupo input, .campo-grupo select { width: 100%; padding: 12px; border: 2px solid #ccc; border-radius: 6px; font-family: 'Times New Roman', Times, serif; font-size: 1rem; }
+        .campo-grupo input:focus, .campo-grupo select:focus { outline: none; border-color: var(--verde); }
+        .boton-enviar-cert { background: var(--verde); color: white; padding: 15px 40px; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; display: block; margin: 20px auto 0 auto; transition: all 0.3s; font-family: 'Times New Roman', Times, serif; }
+        .boton-enviar-cert:hover { background: var(--verde-oscuro); transform: scale(1.05); }
+        .boton-enviar-cert:disabled { background: #999; cursor: not-allowed; transform: none; }
+        .estado-envio { text-align: center; margin-top: 15px; font-weight: bold; }
+        .estado-envio.ok { color: var(--verde); }
+        .estado-envio.error { color: var(--rojo-cr); }
+
         @keyframes aparecer { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
@@ -83,9 +98,48 @@
                 <h3 id="tituloResultado">Resultado Final</h3>
                 <div class="nota" id="notaFinal">0/15</div>
                 <p class="mensaje" id="mensajeFinal"></p>
-                <!-- AQUÍ ESTÁ EL ENLACE NUEVO DEL FORMULARIO -->
-                <a href="https://forms.gle/KAyAnv33R5yo7zxC8" target="_blank" class="boton-certificado" id="btnCertificado">🎓 Diligenciar mi Certificación →</a>
             </div>
+
+            <!-- FORMULARIO DE CERTIFICACIÓN EMBEBIDO -->
+            <div class="panel-certificacion" id="panelCertificacion">
+                <h3>🎓 Genera tu Certificado</h3>
+                <p>Completa tus datos para generar y recibir tu certificado en PDF por correo electrónico.</p>
+
+                <div class="campo-grupo">
+                    <label>Nombres y Apellidos completos</label>
+                    <input type="text" id="certNombre" placeholder="Ej: Juan Pérez Gómez" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Tipo de Documento</label>
+                    <select id="certTipoDoc">
+                        <option value="">-- Seleccione --</option>
+                        <option value="CC">Cédula de Ciudadanía</option>
+                        <option value="TI">Tarjeta de Identidad</option>
+                        <option value="CE">Cédula de Extranjería</option>
+                        <option value="PAS">Pasaporte</option>
+                    </select>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Número de Identificación</label>
+                    <input type="text" id="certNumDoc" placeholder="Ej: 1083456789" required>
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Número de Carnet de Cruz Roja Colombiana (si aplica)</label>
+                    <input type="text" id="certCarnet" placeholder="Ej: 05-108">
+                </div>
+
+                <div class="campo-grupo">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="certCorreo" placeholder="Ej: correo@ejemplo.com" required>
+                </div>
+
+                <button class="boton-enviar-cert" id="btnEnviarCert" onclick="enviarCertificacion()">Enviar y Generar Certificado</button>
+                <p class="estado-envio" id="estadoEnvio"></p>
+            </div>
+
         </div>
     </main>
 
@@ -94,6 +148,12 @@
     </footer>
 
     <script>
+        // ============================================
+        // CONFIGURACIÓN DEL APPS SCRIPT WEB APP
+        // ============================================
+        // ⚠️ REEMPLAZA ESTA URL POR LA DE TU IMPLEMENTACIÓN /exec DE APPS SCRIPT
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/TU_DEPLOY_ID/exec';
+
         // ============================================
         // BANCO DE PREGUNTAS - 3 CUESTIONARIOS MÓDULO 6 (FINAL)
         // ============================================
@@ -151,18 +211,10 @@
             ]
         };
 
-        // ============================================
-        // SELECCIÓN ALEATORIA DEL CUESTIONARIO
-        // ============================================
         const claves = Object.keys(cuestionarios);
         const claveElegida = claves[Math.floor(Math.random() * claves.length)];
         const preguntasActuales = cuestionarios[claveElegida];
 
-        console.log('📋 Cuestionario FINAL seleccionado:', claveElegida);
-
-        // ============================================
-        // RENDERIZAR LAS PREGUNTAS
-        // ============================================
         function renderizarPreguntas() {
             const form = document.getElementById('quizForm');
             form.innerHTML = '';
@@ -182,9 +234,6 @@
 
         renderizarPreguntas();
 
-        // ============================================
-        // CALIFICAR
-        // ============================================
         function calificar() {
             let correctas = 0, respondidas = 0;
             const preguntasDOM = document.querySelectorAll('.pregunta');
@@ -232,7 +281,7 @@
             const nota = document.getElementById('notaFinal');
             const mensaje = document.getElementById('mensajeFinal');
             const titulo = document.getElementById('tituloResultado');
-            const btnCertificado = document.getElementById('btnCertificado');
+            const panelCert = document.getElementById('panelCertificacion');
 
             nota.textContent = correctas + '/15';
             resultado.style.display = 'block';
@@ -244,21 +293,23 @@
                 resultado.classList.add('aprobado');
                 titulo.textContent = '🎉 ¡Aprobado!';
                 mensaje.textContent = '¡Felicidades! Has aprobado la Evaluación Final con un ' + Math.round((correctas/15)*100) + '%. Ya puedes generar tu certificado.';
-                btnCertificado.style.display = 'inline-block';
+                panelCert.classList.add('visible');
+                // Prellenar el número de documento si ya se registró en la portada
+                const docGuardado = obtenerDocumento();
+                if (docGuardado) {
+                    document.getElementById('certNumDoc').value = docGuardado;
+                }
                 guardarProgresoModulo(6);
             } else {
                 resultado.classList.remove('aprobado');
                 titulo.textContent = '📚 Sigue intentando';
                 mensaje.textContent = 'No has aprobado. Obtuviste un ' + Math.round((correctas/15)*100) + '%. Te recomendamos repasar la teoría.';
-                btnCertificado.style.display = 'none';
+                panelCert.classList.remove('visible');
             }
 
             resultado.scrollIntoView({ behavior: 'smooth' });
         }
 
-        // ============================================
-        // REINICIAR
-        // ============================================
         function reiniciar() {
             document.getElementById('quizForm').reset();
 
@@ -276,12 +327,13 @@
 
             document.getElementById('resultado').style.display = 'none';
             document.getElementById('resultado').classList.remove('aprobado');
-            document.getElementById('btnCertificado').style.display = 'none';
+            document.getElementById('panelCertificacion').classList.remove('visible');
             document.querySelector('.boton-calificar').style.display = 'inline-block';
             document.getElementById('btnReiniciar').style.display = 'none';
+            document.getElementById('estadoEnvio').textContent = '';
+            document.getElementById('estadoEnvio').className = 'estado-envio';
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-    </script>
-</body>
-</html>
+
+        // =

@@ -58,7 +58,35 @@
         .seccion-instructor { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; margin-bottom: 50px; border-top: 5px solid var(--rojo-cr); }
         .seccion-instructor h2 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 15px; }
         .seccion-instructor .nombre-instructor { font-size: 1.3rem; font-weight: bold; color: #222; margin-bottom: 5px; }
-        .seccion-instructor .rol-instructor { font-size: 1rem; color: #666; }
+        .seccion-instructor .rol-instructor { font-size: 1rem; color: #666; margin-bottom: 20px; }
+        .boton-instructor { background: var(--rojo-cr); color: white; padding: 12px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block; transition: background 0.3s; border: none; cursor: pointer; font-family: 'Times New Roman', Times, serif; font-size: 1rem; }
+        .boton-instructor:hover { background: var(--rojo-oscuro); }
+
+        /* --- MODAL INSTRUCTOR (ESTILO COMPLETO) --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow-y: auto; }
+        .modal-overlay.visible { display: flex; }
+        .modal-content { background: var(--blanco); padding: 50px 40px; border-radius: 12px; max-width: 1000px; width: 100%; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.3); border-top: 5px solid var(--rojo-cr); }
+        .modal-content .cerrar-modal { position: absolute; top: 15px; right: 20px; font-size: 2rem; cursor: pointer; color: #666; background: none; border: none; line-height: 1; }
+        .modal-content .cerrar-modal:hover { color: var(--rojo-cr); }
+
+        /* Cabecera del instructor dentro del modal */
+        .modal-header-instructor { display: flex; align-items: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
+        .foto-instructor { width: 150px; height: 150px; border-radius: 50%; border: 4px solid var(--rojo-cr); object-fit: cover; background: #ccc; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem; flex-shrink: 0; overflow: hidden; }
+        .foto-instructor img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-header-instructor h2 { color: var(--rojo-cr); font-size: 2rem; margin-bottom: 5px; }
+        .modal-header-instructor .rol { font-style: italic; color: #555; font-size: 1.1rem; }
+
+        .modal-content p { margin-bottom: 18px; text-align: justify; font-size: 1.05rem; }
+        .modal-content p strong { color: #222; }
+
+        /* Galería de certificaciones */
+        .galeria-certificados { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px; }
+        .certificado-item { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; text-align: center; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .certificado-item img { width: 100%; height: auto; border-radius: 4px; display: block; }
+        .certificado-item .placeholder { width: 100%; height: 140px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 0.9rem; border-radius: 4px; }
+
+        /* Título de sección dentro del modal */
+        .modal-subtitulo { text-align: center; color: var(--rojo-cr); font-size: 1.5rem; margin: 40px 0 20px 0; padding-bottom: 10px; border-bottom: 2px solid #eee; }
 
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
@@ -156,6 +184,7 @@
             <h2>👨‍🏫 Instructor y Desarrollador del Curso</h2>
             <p class="nombre-instructor">Pedro Ramos Herrán</p>
             <p class="rol-instructor">Área de Telemática - Cruz Roja Colombiana Seccional Bolívar</p>
+            <button class="boton-instructor" onclick="abrirModalInstructor()">Conocer más sobre el Instructor</button>
         </section>
 
     </main>
@@ -164,6 +193,64 @@
         <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
         <p>Desarrollado por el Área de Telemática</p>
     </footer>
+
+    <!-- MODAL INSTRUCTOR COMPLETO -->
+    <div class="modal-overlay" id="modalInstructor">
+        <div class="modal-content">
+            <button class="cerrar-modal" onclick="cerrarModalInstructor()">×</button>
+            
+            <div class="modal-header-instructor">
+                <div class="foto-instructor">
+                    <!-- COLOCA AQUÍ TU FOTO (reemplaza el src por el nombre real de tu archivo) -->
+                    <img src="img/instructor.jpg" alt="Foto del Instructor" onerror="this.style.display='none'; this.parentNode.textContent='Foto';">
+                </div>
+                <div>
+                    <h2>Pedro Ramos Herrán</h2>
+                    <p class="rol">Instructor y Desarrollador del Curso</p>
+                </div>
+            </div>
+
+            <p><strong>Trayectoria en la Cruz Roja Colombiana:</strong> Voluntario activo de la Seccional Bolívar, vinculado al área de Telemática y Radiocomunicaciones. A lo largo de mi tiempo de servicio, he participado en el fortalecimiento de las comunicaciones de emergencia, la capacitación de nuevos voluntarios y el despliegue de redes de apoyo en situaciones de crisis.</p>
+
+            <p><strong>Especialidad y Formación:</strong> Especialista en Radiotelecomunicaciones y Radio Operador de Despacho (CITEL). Cuento con certificaciones como Instructor y Evaluador, lo que me ha permitido diseñar este curso basado en los estándares de la IARU y las necesidades operativas de la Cruz Roja. Adicionalmente, soy <strong>Radioaficionado con indicativo expedido por el Ministerio de Tecnologías de la Información y las Comunicaciones (MinTIC) de Colombia</strong>, lo que respalda mi experiencia técnica y operativa en el espectro radioeléctrico.</p>
+
+            <p><strong>Misión con este curso:</strong> Mi objetivo es compartir los conocimientos y la experiencia adquirida en el terreno, para que cada voluntario y radioaficionado que se forme aquí, esté preparado para ser un enlace vital en cualquier emergencia. La disciplina, la ética y el compromiso son la base de nuestra labor.</p>
+
+            <h3 class="modal-subtitulo">📜 Certificaciones y Credenciales</h3>
+
+            <div class="galeria-certificados">
+                <!-- Reemplaza los src por los nombres reales de tus certificados en la carpeta img -->
+                <div class="certificado-item">
+                    <img src="img/certificado1.jpg" alt="Certificado 1" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 1</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado2.jpg" alt="Certificado 2" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 2</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado3.jpg" alt="Certificado 3" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 3</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado4.jpg" alt="Certificado 4" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 4</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado5.jpg" alt="Certificado 5" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 5</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado6.jpg" alt="Certificado 6" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 6</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado7.jpg" alt="Certificado 7" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 7</div>';">
+                </div>
+                <div class="certificado-item">
+                    <img src="img/certificado8.jpg" alt="Certificado 8" onerror="this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder\'>Certificado 8</div>';">
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="boton-instructor" onclick="cerrarModalInstructor()">Volver a la Portada del Curso</button>
+            </div>
+        </div>
+    </div>
 
     <script>
         window.addEventListener('DOMContentLoaded', async () => {
@@ -228,6 +315,21 @@
                 }
             }
         }
+
+        function abrirModalInstructor() {
+            document.getElementById('modalInstructor').classList.add('visible');
+            document.body.style.overflow = 'hidden'; // evitar scroll de fondo
+        }
+
+        function cerrarModalInstructor() {
+            document.getElementById('modalInstructor').classList.remove('visible');
+            document.body.style.overflow = '';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('modalInstructor').addEventListener('click', function(e) {
+            if (e.target === this) cerrarModalInstructor();
+        });
     </script>
 
 </body>

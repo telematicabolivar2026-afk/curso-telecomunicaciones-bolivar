@@ -54,12 +54,11 @@
         .panel-registro .boton-cambiar { background: #666; font-size: 0.85rem; padding: 8px 15px; margin-left: 10px; }
         .panel-registro .boton-cambiar:hover { background: #444; }
         
-        /* --- NUEVOS ESTILOS PARA LA SECCIÓN DEL INSTRUCTOR --- */
+        /* --- SECCIÓN DEL INSTRUCTOR --- */
         .seccion-instructor { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; margin-bottom: 50px; border-top: 5px solid var(--rojo-cr); }
         .seccion-instructor h2 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 15px; }
         .seccion-instructor .nombre-instructor { font-size: 1.3rem; font-weight: bold; color: #222; margin-bottom: 5px; }
         .seccion-instructor .rol-instructor { font-size: 1rem; color: #666; }
-        /* ----------------------------------------------------- */
 
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
@@ -97,10 +96,10 @@
 
         <section class="panel-registro" id="panelRegistro">
             <h3>📋 Identifícate para guardar tu progreso</h3>
-            <p>Ingresa tu número de carnet para guardar tu avance del curso.</p>
-            <input type="text" id="inputCarnet" placeholder="Ej: 05-108" maxlength="20">
+            <p>Ingresa tu número de documento para guardar tu avance del curso.</p>
+            <input type="text" id="inputDocumento" placeholder="Ej: 1083456789" maxlength="20">
             <br>
-            <button onclick="registrarCarnet()">Guardar mi Carnet</button>
+            <button onclick="registrarDocumento()">Guardar mi Documento</button>
             <div class="info-carnet" id="infoCarnet" style="display:none;"></div>
         </section>
 
@@ -153,15 +152,11 @@
             <p class="detalle" id="detalleProgreso">0 de 6 módulos completados</p>
         </section>
 
-        <!-- ========================================== -->
-        <!-- NUEVA SECCIÓN DEL INSTRUCTOR AÑADIDA AQUÍ -->
-        <!-- ========================================== -->
         <section class="seccion-instructor">
             <h2>👨‍🏫 Instructor y Desarrollador del Curso</h2>
             <p class="nombre-instructor">Pedro Ramos Herrán</p>
             <p class="rol-instructor">Área de Telemática - Cruz Roja Colombiana Seccional Bolívar</p>
         </section>
-        <!-- ========================================== -->
 
     </main>
 
@@ -172,41 +167,42 @@
 
     <script>
         window.addEventListener('DOMContentLoaded', async () => {
-            const carnet = obtenerCarnet();
+            const documento = obtenerDocumento();
             const panel = document.getElementById('panelRegistro');
 
-            if (!carnet) {
+            if (!documento) {
                 panel.classList.add('visible');
             } else {
-                mostrarInfoCarnet(carnet);
+                mostrarInfoDocumento(documento);
                 panel.classList.add('visible');
                 await actualizarProgreso();
             }
         });
 
-        function mostrarInfoCarnet(carnet) {
+        function mostrarInfoDocumento(documento) {
             const info = document.getElementById('infoCarnet');
-            info.innerHTML = '✅ Carnet registrado: <strong>' + carnet + '</strong> <button class="boton-cambiar" onclick="cambiarCarnet()">Cambiar</button>';
+            info.innerHTML = '✅ Documento registrado: <strong>' + documento +
+                '</strong> <button class="boton-cambiar" onclick="cambiarDocumento()">Cambiar</button>';
             info.style.display = 'block';
-            document.getElementById('inputCarnet').style.display = 'none';
+            document.getElementById('inputDocumento').style.display = 'none';
             document.querySelector('.panel-registro button').style.display = 'none';
             document.querySelector('.panel-registro h3').textContent = '✅ Estudiante identificado';
-            document.querySelector('.panel-registro p').textContent = 'Tu progreso se está guardando con este carnet:';
+            document.querySelector('.panel-registro p').textContent = 'Tu progreso se está guardando con este documento:';
         }
 
-        function registrarCarnet() {
-            const carnet = document.getElementById('inputCarnet').value.trim();
-            if (carnet === '') {
-                alert('Por favor escribe tu número de carnet.');
+        function registrarDocumento() {
+            const numero = document.getElementById('inputDocumento').value.trim();
+            if (numero === '') {
+                alert('Por favor escribe tu número de documento.');
                 return;
             }
-            guardarCarnet(carnet);
-            mostrarInfoCarnet(carnet);
+            guardarDocumento(numero);
+            mostrarInfoDocumento(numero);
             actualizarProgreso();
         }
 
-        function cambiarCarnet() {
-            localStorage.removeItem('carnetEstudiante');
+        function cambiarDocumento() {
+            localStorage.removeItem('numeroDocumento');
             location.reload();
         }
 

@@ -152,7 +152,7 @@
         // CONFIGURACIÓN DEL APPS SCRIPT WEB APP
         // ============================================
         // ⚠️ REEMPLAZA ESTA URL POR LA DE TU IMPLEMENTACIÓN /exec DE APPS SCRIPT
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/TU_DEPLOY_ID/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzrID-KJevbUhAQmvRS7TArQFN6_2i_g_OCFzHoEa9R20jOiwJoxKAAQE_wWGSm21X8mQ/exec';
 
         // ============================================
         // BANCO DE PREGUNTAS - 3 CUESTIONARIOS MÓDULO 6 (FINAL)
@@ -335,5 +335,64 @@
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
+        // ============================================
+        // ENVIAR CERTIFICACIÓN A APPS SCRIPT
+        // ============================================
+        async function enviarCertificacion() {
+            const nombre = document.getElementById('certNombre').value.trim();
+            const tipoDoc = document.getElementById('certTipoDoc').value;
+            const numDoc = document.getElementById('certNumDoc').value.trim();
+            const carnet = document.getElementById('certCarnet').value.trim();
+            const correo = document.getElementById('certCorreo').value.trim();
+            const estado = document.getElementById('estadoEnvio');
+            const btn = document.getElementById('btnEnviarCert');
 
-        // =
+            if (!nombre || !tipoDoc || !numDoc || !correo) {
+                estado.textContent = '⚠️ Por favor completa todos los campos obligatorios.';
+                estado.className = 'estado-envio error';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando datos...';
+            estado.textContent = '⏳ Generando tu certificado, por favor espera...';
+            estado.className = 'estado-envio';
+
+            try {
+                const payload = {
+                    nombres: nombre,
+                    tipoDocumento: tipoDoc,
+                    numeroDocumento: numDoc,
+                    carnet: carnet,
+                    correo: correo
+                };
+
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload),
+                    headers: { 'Content-Type': 'text/plain' }
+                });
+
+                const result = await response.json();
+
+                if (result.ok) {
+                    estado.textContent = '✅ ¡Certificado generado y enviado a tu correo con éxito!';
+                    estado.className = 'estado-envio ok';
+                    btn.textContent = 'Certificado Enviado ✓';
+                } else {
+                    estado.textContent = '❌ Error: ' + (result.error || 'No se pudo generar el certificado.');
+                    estado.className = 'estado-envio error';
+                    btn.disabled = false;
+                    btn.textContent = 'Reintentar Envío';
+                }
+            } catch (error) {
+                console.error('Error al enviar:', error);
+                estado.textContent = '❌ Error de conexión. Verifica tu internet e intenta de nuevo.';
+                estado.className = 'estado-envio error';
+                btn.disabled = false;
+                btn.textContent = 'Reintentar Envío';
+            }
+        }
+    </script>
+</body>
+</html>

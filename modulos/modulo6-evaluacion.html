@@ -152,7 +152,13 @@
                 </div>
                 <div class="campo-grupo">
                     <label>Agrupación o Cargo</label>
-                    <input type="text" id="certCargo" placeholder="Ej: Voluntario - Radio Operador" required>
+                    <select id="certCargo" required>
+                        <option value="">-- Seleccione --</option>
+                        <option value="Socorristas">Socorristas</option>
+                        <option value="Damas Grises">Damas Grises</option>
+                        <option value="Juveniles">Juveniles</option>
+                        <option value="Funcionario">Funcionario</option>
+                    </select>
                 </div>
                 <div class="campo-grupo">
                     <label>Unidad Municipal</label>
@@ -281,7 +287,7 @@
             timerEl.textContent = '⏱️ ' + String(min).padStart(2, '0') + ':' + String(seg).padStart(2, '0');
             if (tiempoRestante <= 300 && tiempoRestante > 0) timerEl.classList.add('advertencia');
         }
-        
+
         function renderizarPreguntas() {
             const form = document.getElementById('quizForm');
             form.innerHTML = '';
@@ -388,7 +394,6 @@
             const mensaje = document.getElementById('mensajeFinal');
             const titulo = document.getElementById('tituloResultado');
             const panelCert = document.getElementById('panelCertificacion');
-            const barraQuiz = document.getElementById('barraQuiz');
 
             nota.textContent = correctas + '/' + total;
             resultado.style.display = 'block';
@@ -421,9 +426,6 @@
             location.reload();
         }
 
-        // ============================================
-        // ENVIAR CERTIFICACIÓN A APPS SCRIPT
-        // ============================================
         async function enviarCertificacion() {
             const nombre = document.getElementById('certNombre').value.trim();
             const tipoDoc = document.getElementById('certTipoDoc').value;

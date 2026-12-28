@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación Módulo 1 | Curso Telecomunicaciones</title>
+    <title>Evaluación Módulo 1 | Curso de Telecomunicaciones Nivel 1</title>
     <style>
         :root { --rojo-cr: #b30000; --rojo-oscuro: #8a0000; --verde: #2e7d32; --verde-oscuro: #1b5e20; --gris-claro: #f4f6f8; --texto: #333; --blanco: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -89,10 +89,20 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones Nivel 1</p>
     </footer>
 
     <script>
+        // ============================================
+        // VERIFICAR ACCESO A LA EVALUACIÓN DEL MÓDULO 1
+        // ============================================
+        (async () => {
+            const permitido = await verificarAccesoEvaluacion(1);
+            if (!permitido) {
+                document.body.style.display = 'none';
+            }
+        })();
+
         // ============================================
         // BANCO DE PREGUNTAS - 3 CUESTIONARIOS
         // ============================================
@@ -221,7 +231,7 @@
             if (correctas >= 6) {
                 resultado.classList.add('aprobado');
                 titulo.textContent = '🎉 ¡Aprobado!';
-                mensaje.textContent = '¡Felicidades! Has aprobado el Módulo 1 con un ' + Math.round((correctas/8)*100) + '%.';
+                mensaje.textContent = '¡Felicidades! Has aprobado el Módulo 1 con un ' + Math.round((correctas/8)*100) + '%. Se han desbloqueado los siguientes módulos.';
                 btnAvanzar.style.display = 'inline-block';
                 guardarProgresoModulo(1);
             } else {

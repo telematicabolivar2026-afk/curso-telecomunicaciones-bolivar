@@ -27,7 +27,7 @@
         .bienvenida p { max-width: 800px; margin: 0 auto 20px auto; font-size: 1.1rem; }
         .titulo-seccion { text-align: center; color: var(--rojo-cr); font-size: 1.8rem; margin-bottom: 30px; }
         .grid-modulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 50px; }
-        .tarjeta-modulo { background: var(--blanco); padding: 30px; border-radius: 10px; text-decoration: none; color: var(--texto); box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; border-left: 6px solid var(--rojo-cr); position: relative; }
+        .tarjeta-modulo { background: var(--blanco); padding: 30px; border-radius: 10px; text-decoration: none; color: var(--texto); box-shadow: 0 4px 10px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; border-left: 6px solid var(--rojo-cr); position: relative; display: block; cursor: pointer; }
         .tarjeta-modulo:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(179,0,0,0.15); }
         .tarjeta-modulo .numero { display: inline-block; background: var(--rojo-cr); color: var(--blanco); width: 40px; height: 40px; line-height: 40px; text-align: center; border-radius: 50%; font-weight: bold; font-size: 1.2rem; margin-bottom: 15px; }
         .tarjeta-modulo h3 { font-size: 1.2rem; margin-bottom: 10px; color: #222; }
@@ -36,6 +36,40 @@
         .tarjeta-modulo.completado .numero { background: var(--verde); }
         .tarjeta-modulo .check { position: absolute; top: 15px; right: 15px; color: var(--verde); font-size: 1.5rem; display: none; font-weight: bold; }
         .tarjeta-modulo.completado .check { display: block; }
+
+        /* --- ESTILOS DE BLOQUEO --- */
+        .tarjeta-modulo.bloqueado {
+            opacity: 0.65;
+            cursor: not-allowed;
+            border-left-color: #999;
+            background: #f0f0f0;
+        }
+        .tarjeta-modulo.bloqueado:hover {
+            transform: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .tarjeta-modulo.bloqueado .numero {
+            background: #999;
+        }
+        .tarjeta-modulo .etiqueta-bloqueo {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #555;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            display: none;
+        }
+        .tarjeta-modulo.bloqueado .etiqueta-bloqueo {
+            display: inline-block;
+        }
+        .tarjeta-modulo.bloqueado .check {
+            display: none !important;
+        }
+
         .progreso { background: var(--blanco); padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); text-align: center; margin-bottom: 30px; }
         .progreso h2 { color: var(--rojo-cr); margin-bottom: 20px; }
         .barra-progreso { background: #e0e0e0; height: 30px; border-radius: 15px; overflow: hidden; max-width: 600px; margin: 0 auto 15px auto; }
@@ -133,36 +167,42 @@
         <section class="grid-modulos">
             <a href="modulos/modulo1.html" class="tarjeta-modulo" data-modulo="1">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Identifícate primero</span>
                 <span class="numero">1</span>
                 <h3>La Comunicación Humana</h3>
                 <p>Definición, elementos, barreras y cualidades de una buena comunicación oral.</p>
             </a>
             <a href="modulos/modulo2.html" class="tarjeta-modulo" data-modulo="2">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Bloqueado</span>
                 <span class="numero">2</span>
                 <h3>Equipos de Radio y Frecuencias</h3>
                 <p>Tipos de equipos, controles básicos, frecuencias radiales y antenas.</p>
             </a>
             <a href="modulos/modulo3.html" class="tarjeta-modulo" data-modulo="3">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Bloqueado</span>
                 <span class="numero">3</span>
                 <h3>Subsistemas de Comunicación</h3>
                 <p>Redes de emergencia en Colombia: Cruz Roja, Bomberos, Defensa Civil y más.</p>
             </a>
             <a href="modulos/modulo4.html" class="tarjeta-modulo" data-modulo="4">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Bloqueado</span>
                 <span class="numero">4</span>
                 <h3>Operación Básica de Equipos</h3>
                 <p>Normas de operación, uso del PTT, llamadas generales, específicas y de socorro.</p>
             </a>
             <a href="modulos/modulo5.html" class="tarjeta-modulo" data-modulo="5">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Bloqueado</span>
                 <span class="numero">5</span>
                 <h3>Códigos y Abreviaturas</h3>
                 <p>Código Fonético ICAO, Código "Q" Internacional, Código Morse y abreviaturas.</p>
             </a>
             <a href="modulos/modulo6.html" class="tarjeta-modulo" data-modulo="6">
                 <span class="check">✓</span>
+                <span class="etiqueta-bloqueo">🔒 Bloqueado</span>
                 <span class="numero">6</span>
                 <h3>Evaluación Final</h3>
                 <p>Pon a prueba todos los conocimientos adquiridos durante el curso.</p>
@@ -248,14 +288,18 @@
     </div>
 
     <script>
+        // Variable global para saber si el estudiante está identificado
+        let documentoActual = null;
+
         window.addEventListener('DOMContentLoaded', async () => {
-            const documento = obtenerDocumento();
+            documentoActual = obtenerDocumento();
             const panel = document.getElementById('panelRegistro');
 
-            if (!documento) {
+            if (!documentoActual) {
                 panel.classList.add('visible');
+                aplicarBloqueos(false, null);
             } else {
-                mostrarInfoDocumento(documento);
+                mostrarInfoDocumento(documentoActual);
                 panel.classList.add('visible');
                 await actualizarProgreso();
             }
@@ -279,6 +323,7 @@
                 return;
             }
             guardarDocumento(numero);
+            documentoActual = numero;
             mostrarInfoDocumento(numero);
             actualizarProgreso();
         }
@@ -309,7 +354,51 @@
                     }
                 }
             }
+
+            // Aplicar bloqueos según identificación y progreso
+            aplicarBloqueos(true, datos);
         }
+
+        function aplicarBloqueos(identificado, datos) {
+            for (let i = 1; i <= 6; i++) {
+                const tarjeta = document.querySelector('[data-modulo="' + i + '"]');
+                if (!tarjeta) continue;
+
+                tarjeta.classList.remove('bloqueado');
+
+                if (!identificado) {
+                    // Sin documento: todos bloqueados
+                    tarjeta.classList.add('bloqueado');
+                    tarjeta.querySelector('.etiqueta-bloqueo').textContent = '🔒 Identifícate primero';
+                } else if (i === 1) {
+                    // Módulo 1 siempre disponible si está identificado
+                    tarjeta.classList.remove('bloqueado');
+                } else {
+                    // Módulos 2 al 6 requieren que el módulo 1 esté completado
+                    const modulo1Completado = datos && datos['modulo1'] === true;
+                    if (!modulo1Completado) {
+                        tarjeta.classList.add('bloqueado');
+                        tarjeta.querySelector('.etiqueta-bloqueo').textContent = '🔒 Completa el Módulo 1';
+                    }
+                }
+            }
+        }
+
+        // Interceptar clics en tarjetas bloqueadas
+        document.querySelectorAll('.tarjeta-modulo').forEach(tarjeta => {
+            tarjeta.addEventListener('click', function(e) {
+                if (this.classList.contains('bloqueado')) {
+                    e.preventDefault();
+                    if (!documentoActual) {
+                        alert('⚠️ Debes identificarte primero con tu número de documento para acceder a los módulos.');
+                        document.getElementById('inputDocumento').focus();
+                        document.getElementById('panelRegistro').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        alert('🔒 Este módulo está bloqueado. Primero debes completar y aprobar el Módulo 1 (La Comunicación Humana).');
+                    }
+                }
+            });
+        });
 
         function abrirModalInstructor() {
             document.getElementById('modalInstructor').classList.add('visible');

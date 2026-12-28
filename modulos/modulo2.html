@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 2: Equipos de Radio y Frecuencias | Curso Telecomunicaciones</title>
+    <title>Módulo 2: Equipos de Radio y Frecuencias | Curso de Telecomunicaciones Nivel 1</title>
     <style>
         :root { --rojo-cr: #b30000; --rojo-oscuro: #8a0000; --verde: #2e7d32; --gris-claro: #f4f6f8; --texto: #333; --blanco: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -40,6 +40,11 @@
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
+
+    <!-- 🔥 Firebase y control de acceso -->
+    <script src="../js/firebase-progress.js"></script>
+
+    <!-- 📊 GoatCounter -->
     <script data-goatcounter="https://telematicabolivar.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -49,7 +54,7 @@
         <img src="../img/logo-cruz-roja.png" alt="Cruz Roja Colombiana" class="logo-izq">
         <div class="header-titulo">
             <h1>Módulo 2: Equipos de Radio y Frecuencias</h1>
-            <p>Curso Nivel 1 de Telecomunicaciones</p>
+            <p>Curso de Telecomunicaciones Nivel 1</p>
         </div>
         <img src="../img/logo-telematica.png" alt="Telemática Seccional Bolívar" class="logo-der">
     </header>
@@ -70,7 +75,7 @@
 
             <div class="multimedia">
                 <img src="../img/transmisor-sencillo.png" alt="Diagrama del Transmisor Sencillo">
-                <p>Figura 1. Transmisor Sencillo (Fuente: Manual de Telecomunicaciones para Radio Operador de Despacho).</p>
+                <p>Figura 1. Transmisor Sencillo (Fuente: Manual de Telecomunicaciones para Radio Operador Básico Nivel 1).</p>
             </div>
 
             <p>Sin un radiorreceptor que capte la señal del transmisor no oiríamos nada, pero si percibiríamos un sonido agudo y continuo. Para añadir inteligencia a la señal, el oscilador tendría que interrumpir en forma predeterminada la señal para producir sonidos cortos y largos, los cuales equivaldrían a puntos (los cortos) y rayas (los largos) — el principio del <strong>código Morse</strong>.</p>
@@ -88,7 +93,7 @@
 
             <div class="multimedia">
                 <img src="../img/receptor-superheterodino.png" alt="Diagrama del Receptor Superheterodino">
-                <p>Figura 3. Receptor Superheterodino (Fuente: Manual de Telecomunicaciones para Radio Operador de Despacho).</p>
+                <p>Figura 3. Receptor Superheterodino (Fuente: Manual de Telecomunicaciones para Radio Operador Básico Nivel 1).</p>
             </div>
 
             <p>Si combinamos, con un selector conmutable (un switch), las etapas de receptor y transmisor, tendremos un equipo completo para <strong>Comunicación (Transmisor - Receptor)</strong>.</p>
@@ -172,7 +177,7 @@
 
             <div class="multimedia">
                 <img src="../img/antena-marconi.png" alt="Antena Marconi">
-                <p>Figura 4. Antena Marconi (Fuente: Manual de Telecomunicaciones para Radio Operador de Despacho).</p>
+                <p>Figura 4. Antena Marconi (Fuente: Manual de Telecomunicaciones para Radio Operador Básico Nivel 1).</p>
             </div>
 
             <h4>Antena Hertz</h4>
@@ -180,7 +185,7 @@
 
             <div class="multimedia">
                 <img src="../img/antena-hertz.png" alt="Antena Hertz">
-                <p>Figura 5. Antena Hertz (Fuente: Manual de Telecomunicaciones para Radio Operador de Despacho).</p>
+                <p>Figura 5. Antena Hertz (Fuente: Manual de Telecomunicaciones para Radio Operador Básico Nivel 1).</p>
             </div>
 
             <h4>Antenas Direccionales</h4>
@@ -188,7 +193,7 @@
 
             <div class="multimedia">
                 <img src="../img/antena-direccional.png" alt="Antena Direccional">
-                <p>Figura 6. Antena Direccional (Fuente: Manual de Telecomunicaciones para Radio Operador de Despacho).</p>
+                <p>Figura 6. Antena Direccional (Fuente: Manual de Telecomunicaciones para Radio Operador Básico Nivel 1).</p>
             </div>
 
             <!-- VIDEO DEL MÓDULO 2 -->
@@ -225,15 +230,23 @@
             <div class="siguiente">
                 <p>¡Has completado la teoría del Módulo 2!</p>
                 <br>
-                <a href="modulo2-evaluacion.html" class="boton-siguiente boton-quiz" style="margin-bottom: 15px;">📝 Presentar Evaluación del Módulo 2</a>
-                <br>
-                <a href="modulo3.html" class="boton-siguiente">Ir al Módulo 3 →</a>
+                <a href="modulo2-evaluacion.html" class="boton-siguiente boton-quiz">📝 Presentar Evaluación del Módulo 2</a>
             </div>
         </article>
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones Nivel 1</p>
     </footer>
+
+    <script>
+        // Verificación de acceso al cargar la página
+        (async () => {
+            const permitido = await verificarAccesoModulo(2);
+            if (!permitido) {
+                document.body.style.display = 'none';
+            }
+        })();
+    </script>
 </body>
 </html>

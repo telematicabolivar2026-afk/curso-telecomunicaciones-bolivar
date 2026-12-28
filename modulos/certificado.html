@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificado de Finalización | Curso Telecomunicaciones</title>
+    <title>Certificado de Finalización | Curso de Telecomunicaciones Nivel 1</title>
     <style>
         :root {
             --rojo-cr: #b30000;
@@ -243,6 +243,11 @@
 
         footer strong { color: var(--blanco); }
     </style>
+
+    <!-- 🔥 Firebase y control de acceso -->
+    <script src="../js/firebase-progress.js"></script>
+
+    <!-- 📊 GoatCounter -->
     <script data-goatcounter="https://telematicabolivar.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -263,7 +268,7 @@
         <div class="panel-solicitud">
             <div class="icono">🎓</div>
             <h2>¡Felicitaciones por completar el curso!</h2>
-            <p>Has aprobado satisfactoriamente la <strong>Evaluación Final del Curso Nivel 1 de Telecomunicaciones</strong>. Ahora puedes solicitar tu certificado oficial.</p>
+            <p>Has aprobado satisfactoriamente la <strong>Evaluación Final del Curso de Telecomunicaciones Nivel 1</strong>. Ahora puedes solicitar tu certificado oficial.</p>
             <p>Para emitir tu certificado, completa el siguiente formulario con tus datos. Una vez verifiquemos tu información, te enviaremos el PDF a tu correo electrónico.</p>
 
             <!-- ✅ BOTÓN CON TU ENLACE DE GOOGLE FORMS -->
@@ -313,7 +318,7 @@
                         <div class="vista-previa-nombre" id="nombrePreviewMostrar">Nombre del Estudiante</div>
                         <p style="color: #333; font-size: 0.85rem;">Número de Carnet: <span class="vista-previa-carnet" id="carnetPreviewMostrar">000-000</span></p>
                         <p style="margin-top: 20px; font-style: italic; color: #555; font-size: 0.9rem;">Por haber completado satisfactoriamente todas las etapas del</p>
-                        <p style="color: #b30000; font-weight: bold; margin: 10px 0; font-size: 1.05rem;">Curso Nivel 1 de Telecomunicaciones<br>Radio Operador de Despacho</p>
+                        <p style="color: #b30000; font-weight: bold; margin: 10px 0; font-size: 1.05rem;">Curso de Telecomunicaciones Nivel 1<br>Radio Operador Básico Nivel 1</p>
                         <p style="font-weight: bold; color: #333; font-size: 0.9rem;">Cruz Roja Colombiana – Seccional Bolívar</p>
                     </div>
                 </div>
@@ -325,10 +330,20 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones Nivel 1</p>
     </footer>
 
     <script>
+        // ============================================
+        // VERIFICAR ACCESO AL CERTIFICADO
+        // ============================================
+        (async () => {
+            const permitido = await verificarAccesoCertificado();
+            if (!permitido) {
+                document.body.style.display = 'none';
+            }
+        })();
+
         function mostrarPreview() {
             const nombre = document.getElementById('nombrePreview').value.trim();
             const carnet = document.getElementById('carnetPreview').value.trim();

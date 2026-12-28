@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Módulo 6: Evaluación Final | Curso Telecomunicaciones</title>
+    <title>Módulo 6: Evaluación Final | Curso de Telecomunicaciones Nivel 1</title>
     <style>
         :root { --rojo-cr: #b30000; --rojo-oscuro: #8a0000; --verde: #2e7d32; --verde-oscuro: #1b5e20; --gris-claro: #f4f6f8; --texto: #333; --blanco: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,6 +36,11 @@
         footer { background: #222; color: #ccc; text-align: center; padding: 25px; font-size: 0.9rem; margin-top: 50px; }
         footer strong { color: var(--blanco); }
     </style>
+
+    <!-- 🔥 Firebase y control de acceso -->
+    <script src="../js/firebase-progress.js"></script>
+
+    <!-- 📊 GoatCounter -->
     <script data-goatcounter="https://telematicabolivar.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -45,7 +50,7 @@
         <img src="../img/logo-cruz-roja.png" alt="Cruz Roja Colombiana" class="logo-izq">
         <div class="header-titulo">
             <h1>Módulo 6: Evaluación Final</h1>
-            <p>Curso Nivel 1 de Telecomunicaciones</p>
+            <p>Curso de Telecomunicaciones Nivel 1</p>
         </div>
         <img src="../img/logo-telematica.png" alt="Telemática Seccional Bolívar" class="logo-der">
     </header>
@@ -60,7 +65,7 @@
             <h2>¡Felicidades por llegar hasta aquí!</h2>
 
             <div class="mensaje-felicitacion">
-                <p>Has completado los 5 módulos de teoría del <strong>Curso Nivel 1 de Telecomunicaciones</strong>. Esto demuestra tu compromiso y dedicación con la formación como Radio Operador de Despacho de la Cruz Roja Colombiana.</p>
+                <p>Has completado los 5 módulos de teoría del <strong>Curso de Telecomunicaciones Nivel 1</strong>. Esto demuestra tu compromiso y dedicación con la formación como Radio Operador Básico Nivel 1 de la Cruz Roja Colombiana.</p>
                 <p>Ahora es momento de poner a prueba todo lo aprendido.</p>
             </div>
 
@@ -98,7 +103,17 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones Nivel 1</p>
     </footer>
+
+    <script>
+        // Verificación de acceso al cargar la página
+        (async () => {
+            const permitido = await verificarAccesoModulo(6);
+            if (!permitido) {
+                document.body.style.display = 'none';
+            }
+        })();
+    </script>
 </body>
 </html>

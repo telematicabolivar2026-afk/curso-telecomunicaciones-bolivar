@@ -100,3 +100,88 @@ function contarModulosCompletados(datos) {
     }
     return total;
 }
+
+// ============================================
+// NUEVO: Verificar acceso secuencial a módulos
+// ============================================
+async function verificarAccesoModulo(numeroModulo) {
+    const documento = obtenerDocumento();
+
+    // 1. Si no está identificado, lo devuelve al index con aviso
+    if (!documento) {
+        alert('⚠️ Debes identificarte primero con tu número de documento para acceder a los módulos.');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    // 2. Si es el módulo 1, siempre se permite (una vez identificado)
+    if (numeroModulo === 1) {
+        return true;
+    }
+
+    // 3. Para módulos 2 al 6, verificar que el módulo 1 esté completado
+    //    (Si deseas bloqueo estricto 1->2->3->4->5->6, cambia esta condición)
+    const datos = await leerProgreso();
+
+    if (!datos || datos['modulo1'] !== true) {
+        alert('🔒 Este módulo está bloqueado. Primero debes completar y aprobar el Módulo 1 (La Comunicación Humana).');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    return true;
+}
+
+// ============================================
+// NUEVO: Verificar acceso a evaluaciones
+// ============================================
+async function verificarAccesoEvaluacion(numeroModulo) {
+    const documento = obtenerDocumento();
+
+    if (!documento) {
+        alert('⚠️ Debes identificarte primero con tu número de documento.');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    // Si es evaluación del módulo 1, permitir si está identificado
+    if (numeroModulo === 1) {
+        return true;
+    }
+
+    // Para evaluaciones de módulos 2 al 6, exigir que el módulo anterior esté aprobado
+    const datos = await leerProgreso();
+    const moduloAnterior = numeroModulo - 1;
+
+    if (!datos || datos['modulo' + moduloAnterior] !== true) {
+        alert('🔒 Debes completar y aprobar primero el Módulo ' + moduloAnterior + ' antes de presentar esta evaluación.');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    return true;
+}
+
+// ============================================
+// NUEVO: Verificar acceso al certificado
+// ============================================
+async function verificarAccesoCertificado() {
+    const documento = obtenerDocumento();
+
+    if (!documento) {
+        alert('⚠️ Debes identificarte primero con tu número de documento.');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    const datos = await leerProgreso();
+    const completados = contarModulosCompletados(datos);
+
+    if (completados < 6) {
+        alert('🔒 El certificado solo se desbloquea cuando hayas completado y aprobado los 6 módulos. Llevas ' + completados + ' de 6.');
+        window.location.href = '../index.html';
+        return false;
+    }
+
+    return true;
+}

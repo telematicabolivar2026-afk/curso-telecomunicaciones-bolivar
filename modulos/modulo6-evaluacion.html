@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evaluación Final | Curso Telecomunicaciones</title>
+    <title>Evaluación Final | Curso de Telecomunicaciones Nivel 1</title>
     <style>
         :root { --rojo-cr: #b30000; --rojo-oscuro: #8a0000; --verde: #2e7d32; --verde-oscuro: #1b5e20; --gris-claro: #f4f6f8; --texto: #333; --blanco: #ffffff; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -93,7 +93,7 @@
         <img src="../img/logo-cruz-roja.png" alt="Cruz Roja Colombiana" class="logo-izq">
         <div class="header-titulo">
             <h1>Evaluación Final</h1>
-            <p>Curso Nivel 1 de Telecomunicaciones</p>
+            <p>Curso de Telecomunicaciones Nivel 1</p>
         </div>
         <img src="../img/logo-telematica.png" alt="Telemática Seccional Bolívar" class="logo-der">
     </header>
@@ -184,7 +184,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso Nivel 1 de Telecomunicaciones</p>
+        <p>&copy; 2026 <strong>Cruz Roja Colombiana - Seccional Bolívar</strong> | Curso de Telecomunicaciones Nivel 1</p>
     </footer>
 
     <div class="modal-overlay" id="modalConfirmar">
@@ -199,6 +199,16 @@
     </div>
 
     <script>
+        // ============================================
+        // VERIFICAR ACCESO A LA EVALUACIÓN FINAL
+        // ============================================
+        (async () => {
+            const permitido = await verificarAccesoEvaluacion(6);
+            if (!permitido) {
+                document.body.style.display = 'none';
+            }
+        })();
+
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxejBqrbG3RtU2_CfXDgIUJDPNYesNnWvo-LLAFt2pxvwsjqYeyEa42KPNSnjl2OxRooQ/exec';
 
         const cuestionarios = {
@@ -405,7 +415,7 @@
             if (correctas >= 12) {
                 resultado.classList.add('aprobado');
                 titulo.textContent = '🎉 ¡Aprobado!';
-                mensaje.textContent = '¡Felicidades! Has aprobado la Evaluación Final con un ' + porcentaje + '%. Ya puedes generar tu certificado.';
+                mensaje.textContent = '¡Felicidades! Has aprobado la Evaluación Final con un ' + porcentaje + '%. Has obtenido el título de Radio Operador Básico Nivel 1. Ya puedes generar tu certificado.';
                 panelCert.classList.add('visible');
                 const docGuardado = obtenerDocumento();
                 if (docGuardado) {

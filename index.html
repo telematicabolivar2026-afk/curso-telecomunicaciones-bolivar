@@ -88,6 +88,65 @@
         .panel-registro .boton-cambiar { background: #666; font-size: 0.85rem; padding: 8px 15px; margin-left: 10px; }
         .panel-registro .boton-cambiar:hover { background: #444; }
 
+        /* --- INTRODUCCIÓN CON VOZ --- */
+        .panel-intro {
+            background: linear-gradient(135deg, #fff3f3 0%, #ffffff 100%);
+            border-left: 5px solid var(--rojo-cr);
+            border-right: 5px solid var(--rojo-cr);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .panel-intro h2 {
+            color: var(--rojo-cr);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .panel-intro p {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            font-size: 1.05rem;
+            color: #444;
+        }
+        .botones-intro {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .boton-audio {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--rojo-cr);
+            color: white;
+            padding: 14px 30px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .boton-audio:hover {
+            background: var(--rojo-oscuro);
+            transform: scale(1.03);
+        }
+        .boton-audio.detener {
+            background: #666;
+        }
+        .boton-audio.detener:hover {
+            background: #444;
+        }
+        .boton-audio:disabled {
+            background: #bbb;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         /* --- SECCIÓN DEL INSTRUCTOR --- */
         .seccion-instructor { background: var(--blanco); padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; margin-bottom: 50px; border-top: 5px solid var(--rojo-cr); }
         .seccion-instructor h2 { color: var(--rojo-cr); font-size: 1.5rem; margin-bottom: 15px; }
@@ -151,6 +210,16 @@
             <h2>¡Bienvenido al curso!</h2>
             <p>Este curso te proporcionará los conocimientos básicos para desempeñarte como Radio Operador Básico Nivel 1, siguiendo los lineamientos del manual oficial de la Cruz Roja Colombiana.</p>
             <p>A continuación, encontrarás los módulos del Nivel I. Te invitamos a completarlos en orden.</p>
+        </section>
+
+        <!-- 🎧 PANEL DE INTRODUCCIÓN CON VOZ -->
+        <section class="panel-intro">
+            <h2>🎧 Introducción al Curso</h2>
+            <p>Escucha una breve introducción al curso y una explicación de cómo realizarlo correctamente.</p>
+            <div class="botones-intro">
+                <button class="boton-audio" id="btnReproducirIntro" onclick="reproducirIntroduccion()">▶️ Reproducir Introducción</button>
+                <button class="boton-audio detener" id="btnDetenerIntro" onclick="detenerIntroduccion()" style="display:none;">⏹️ Detener</button>
+            </div>
         </section>
 
         <section class="panel-registro" id="panelRegistro">
@@ -355,7 +424,6 @@
                 }
             }
 
-            // Aplicar bloqueos según identificación y progreso
             aplicarBloqueos(true, datos);
         }
 
@@ -367,14 +435,11 @@
                 tarjeta.classList.remove('bloqueado');
 
                 if (!identificado) {
-                    // Sin documento: todos bloqueados
                     tarjeta.classList.add('bloqueado');
                     tarjeta.querySelector('.etiqueta-bloqueo').textContent = '🔒 Identifícate primero';
                 } else if (i === 1) {
-                    // Módulo 1 siempre disponible si está identificado
                     tarjeta.classList.remove('bloqueado');
                 } else {
-                    // Módulos 2 al 6 requieren que el módulo 1 esté completado
                     const modulo1Completado = datos && datos['modulo1'] === true;
                     if (!modulo1Completado) {
                         tarjeta.classList.add('bloqueado');
@@ -384,7 +449,6 @@
             }
         }
 
-        // Interceptar clics en tarjetas bloqueadas
         document.querySelectorAll('.tarjeta-modulo').forEach(tarjeta => {
             tarjeta.addEventListener('click', function(e) {
                 if (this.classList.contains('bloqueado')) {
@@ -413,6 +477,65 @@
         document.getElementById('modalInstructor').addEventListener('click', function(e) {
             if (e.target === this) cerrarModalInstructor();
         });
+
+        // ============================================
+        // INTRODUCCIÓN CON VOZ DEL NAVEGADOR
+        // ============================================
+        let introActual = null;
+
+        function reproducirIntroduccion() {
+            if (!('speechSynthesis' in window)) {
+                alert('Tu navegador no soporta la síntesis de voz. Te recomendamos usar Chrome, Edge o Safari.');
+                return;
+            }
+
+            // Detener cualquier reproducción previa
+            window.speechSynthesis.cancel();
+
+            const texto = "Bienvenido al Curso de Telecomunicaciones Nivel 1 de la Cruz Roja Colombiana, Seccional Bolívar. " +
+                          "Este curso te preparará como Radio Operador Básico Nivel 1. " +
+                          "Para realizarlo correctamente, sigue estos pasos: " +
+                          "Primero, identifícate con tu número de documento para guardar tu progreso. " +
+                          "Segundo, completa los módulos en orden, comenzando por el Módulo 1. " +
+                          "Cada módulo tiene teoría, videos, audios y una evaluación. " +
+                          "Debes aprobar la evaluación de cada módulo para desbloquear el siguiente. " +
+                          "Al finalizar los cinco módulos, presenta la Evaluación Final y obtén tu certificado. " +
+                          "Recuerda: estudia con calma, toma notas y practica lo aprendido. " +
+                          "¡Mucho éxito en tu formación como Radio Operador Básico Nivel 1!";
+
+            introActual = new SpeechSynthesisUtterance(texto);
+            introActual.lang = 'es-CO';
+            introActual.rate = 0.95;
+            introActual.pitch = 1;
+
+            // Intentar usar una voz en español si está disponible
+            const voces = window.speechSynthesis.getVoices();
+            const vozEspanol = voces.find(v => v.lang.startsWith('es'));
+            if (vozEspanol) introActual.voice = vozEspanol;
+
+            introActual.onstart = () => {
+                document.getElementById('btnReproducirIntro').disabled = true;
+                document.getElementById('btnDetenerIntro').style.display = 'inline-flex';
+            };
+
+            introActual.onend = () => {
+                document.getElementById('btnReproducirIntro').disabled = false;
+                document.getElementById('btnDetenerIntro').style.display = 'none';
+            };
+
+            introActual.onerror = () => {
+                document.getElementById('btnReproducirIntro').disabled = false;
+                document.getElementById('btnDetenerIntro').style.display = 'none';
+            };
+
+            window.speechSynthesis.speak(introActual);
+        }
+
+        function detenerIntroduccion() {
+            window.speechSynthesis.cancel();
+            document.getElementById('btnReproducirIntro').disabled = false;
+            document.getElementById('btnDetenerIntro').style.display = 'none';
+        }
     </script>
 
 </body>

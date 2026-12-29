@@ -489,7 +489,6 @@
                 return;
             }
 
-            // Detener cualquier reproducción previa
             window.speechSynthesis.cancel();
 
             const texto = "Bienvenido al Curso de Telecomunicaciones Nivel 1 de la Cruz Roja Colombiana, Seccional Bolívar. " +
@@ -501,14 +500,14 @@
                           "Debes aprobar la evaluación de cada módulo para desbloquear el siguiente. " +
                           "Al finalizar los cinco módulos, presenta la Evaluación Final y obtén tu certificado. " +
                           "Recuerda: estudia con calma, toma notas y practica lo aprendido. " +
-                          "¡Mucho éxito en tu formación como Radio Operador Básico Nivel 1!";
+                          "¡Mucho éxito en tu formación como Radio Operador Básico Nivel 1! " +
+                          "Un cordial saludo de parte de tu instructor, Pedro Ramos Herrán.";
 
             introActual = new SpeechSynthesisUtterance(texto);
             introActual.lang = 'es-CO';
             introActual.rate = 0.95;
             introActual.pitch = 1;
 
-            // Intentar usar una voz en español si está disponible
             const voces = window.speechSynthesis.getVoices();
             const vozEspanol = voces.find(v => v.lang.startsWith('es'));
             if (vozEspanol) introActual.voice = vozEspanol;
